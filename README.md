@@ -1,6 +1,6 @@
 # k-frontend-events
 
-K1342 · 浏览器事件绑定 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1342 · 浏览器事件绑定 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 浏览器 DOM 事件监听绑定与卸载管理器，维护元素挂载态、监听槽位上限并在卸载时自动清空全部监听。
 
@@ -11,7 +11,7 @@ K1342 · 浏览器事件绑定 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import frontend_events;`：
 
 ```sh
-k add kense-labs/k-frontend-events --version "^0.1.0"
+k add kense-labs/k-frontend-events --version "^0.1.1"
 k lock
 k audit
 ```
