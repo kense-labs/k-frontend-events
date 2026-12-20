@@ -1,7 +1,7 @@
 namespace frontend_events;
 
 import std;
-import .internal.core;
+import .internal.frontend_events_core;
 
 struct EventTarget {
     mounted:       bool = true,
@@ -29,7 +29,7 @@ fn listen(el: EventTarget&, kind: i64) -> ListenResult {
     if !el.mounted {
         return ListenResult { ok: false, rc: 1, active: el.listeners, .. };
     }
-    if !core::valid_event_kind(kind) {
+    if !frontend_events_core::valid_event_kind(kind) {
         return ListenResult { ok: false, rc: 2, active: el.listeners, .. };
     }
     if el.listeners >= el.max_listeners {

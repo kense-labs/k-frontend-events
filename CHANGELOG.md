@@ -2,6 +2,12 @@
 
 All notable changes to `k-frontend-events` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.1.1] - 2026-12-20
+
+### Fixed
+- Scoped internal module namespace to `frontend_events_core` (`internal/frontend_events_core.k`) to guarantee collision-free multi-package imports across the 2,020-library K ecosystem.
+- Re-verified `k task ci`, dual-bound TLC 1.7.4, source mutation witness, and consumer SemVer `^0.1.0` resolution.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added
