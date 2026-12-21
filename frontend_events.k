@@ -17,7 +17,7 @@ struct ListenResult {
     active: i64  = 0,
 }
 
-fn events_diagnostic(rc: i64) -> const u8[:] {
+inline fn events_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "element_not_mounted"; }
     if rc == 2 { return "invalid_event_kind"; }
@@ -25,23 +25,22 @@ fn events_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn listen(el: EventTarget&, kind: i64) -> ListenResult {
+inline fn listen(el: EventTarget&, kind: i64) -> ListenResult {
     if !el.mounted {
         return ListenResult { ok: false, rc: 1, active: el.listeners, .. };
     }
-    if !frontend_events_core::valid_event_kind(kind) {
-        return ListenResult { ok: false, rc: 2, active: el.listeners, .. };
-    }
-    if el.listeners >= el.max_listeners {
-        return ListenResult { ok: false, rc: 3, active: el.listeners, .. };
-    }
-    let h = el.next_id;
-    el.next_id += 1;
-    el.listeners += 1;
-    return ListenResult { ok: true, rc: 0, handle: h, active: el.listeners };
+    let ok_kind = frontend_events_core::valid_event_kind(kind);
+    let has_cap = el.listeners < el.max_listeners;
+    let ok = ok_kind && has_cap;
+    let h = if ok { el.next_id } else { 0 };
+    let step = if ok { 1 } else { 0 };
+    el.next_id += step;
+    el.listeners += step;
+    let rc = if ok { 0 } else if !ok_kind { 2 } else { 3 };
+    return ListenResult { ok: ok, rc: rc, handle: h, active: el.listeners };
 }
 
-fn unmount(el: EventTarget&) {
+inline fn unmount(el: EventTarget&) {
     el.mounted = false;
     el.listeners = 0;
 }
